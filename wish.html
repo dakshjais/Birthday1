@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Fatima!</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to top right, #fff0f5, #ffe6f0);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .glow-name {
+      font-size: 3em;
+      font-weight: bold;
+      color: #ff66cc;
+      text-shadow:
+        0 0 5px #ff99cc,
+        0 0 10px #ff99cc,
+        0 0 20px #ff66cc,
+        0 0 30px #ff33aa,
+        0 0 40px #ff33aa,
+        0 0 55px #ff1493;
+      animation: glow 2s ease-in-out infinite alternate;
+      margin-top: 20px;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow:
+          0 0 5px #ff99cc,
+          0 0 10px #ff99cc,
+          0 0 20px #ff66cc,
+          0 0 30px #ff33aa,
+          0 0 40px #ff33aa,
+          0 0 55px #ff1493;
+      }
+      to {
+        text-shadow:
+          0 0 10px #ffe6f0,
+          0 0 20px #ffb6c1,
+          0 0 30px #ff66cc,
+          0 0 40px #ff33aa,
+          0 0 60px #ff1493,
+          0 0 80px #e75480;
+      }
+    }
+
+    .subtitle {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #ff3399;
+      margin-top: -10px;
+      margin-bottom: 20px;
+      text-shadow: 1px 1px 5px #ffb6c1;
+    }
+
+    p {
+      font-size: 1.2em;
+      color: #444;
+      max-width: 600px;
+      margin: 10px auto;
+    }
+
+    .container {
+      position: relative;
+      padding: 20px;
+      z-index: 10;
+    }
+
+    img#main-photo {
+      max-width: 300px;
+      border-radius: 20px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cake {
+      width: 150px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #ff66b2;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #e60073;
+    }
+
+    .balloon {
+      position: absolute;
+      width: 40px;
+      height: 55px;
+      border-radius: 50% 50% 45% 45%;
+      opacity: 0.8;
+      animation: floatUp 6s ease-in infinite;
+      z-index: 3;
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      width: 2px;
+      height: 30px;
+      background: #555;
+      left: 50%;
+      top: 100%;
+      transform: translateX(-50%);
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-150vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .photo-shower {
+      position: absolute;
+      top: -100px;
+      width: 80px;
+      animation: dropPhoto linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes dropPhoto {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #fff;
+      animation: sparkle 2s infinite ease-in-out;
+      opacity: 0.7;
+      z-index: 4;
+    }
+
+    @keyframes sparkle {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.7;
+      }
+      50% {
+        transform: scale(1.5);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🎵 Background Music -->
+  <audio id="bg-music" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <div class="container">
+    <h1 class="glow-name">My Favourite Fatima 💕</h1>
+    <div class="subtitle">Happy Birthday, Beautiful!</div>
+    <p>
+      Dear Fatima,<br>
+      You’re not just best  — You’re one of a kind and deserve everything that this special day brings!
+      Keep shining like the bright star you are..<br>
+      May your day be filled with laughter, love, cake, sparkles, and endless smiles.<br>
+      Here's to more memories, more mischief, and a magical year ahead! 💫🎂
+    </p>
+    <img src="WhatsApp Image 2025-08-24 at 10.51.54 PM.jpeg" alt="Fatima's Photo" id="main-photo">
+    <br>
+    <img src="ChatGPT Image Aug 24, 2025, 11_02_16 PM.png" alt="Cake" class="cake">
+    <br>
+    <button onclick="launchSurprise()">🎈 Surprise! 🎈</button>
+  </div>
+
+  <script>
+    function randomColor() {
+      const colors = ['#FF69B4', '#FFB6C1', '#87CEFA', '#FFD700', '#98FB98', '#FFA07A'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    function launchSurprise() {
+      // Start both effects and sparkles once
+      startInfiniteBalloons();
+      startInfinitePhotoShower();
+      sparkleEffect();
+    }
+
+    function startInfiniteBalloons() {
+      setInterval(() => {
+        for (let i = 0; i < 5; i++) {
+          let balloon = document.createElement("div");
+          balloon.classList.add("balloon");
+          balloon.style.left = Math.random() * 100 + "vw";
+          balloon.style.backgroundColor = randomColor();
+          balloon.style.animationDuration = 5 + Math.random() * 3 + "s";
+          document.body.appendChild(balloon);
+
+          setTimeout(() => {
+            balloon.remove();
+          }, 9000);
+        }
+      }, 2000);
+    }
+
+    function startInfinitePhotoShower() {
+      const photos = [
+        'WhatsApp Image 2025-08-24 at 10.51.55 PM (1).jpeg',
+        'WhatsApp Image 2025-08-24 at 10.51.55 PM (2).jpeg',
+        'WhatsApp Image 2025-08-24 at 10.51.55 PM.jpeg',
+        'WhatsApp Image 2025-08-24 at 10.51.56 PM.jpeg'
+      ];
+
+      setInterval(() => {
+        for (let i = 0; i < 4; i++) {
+          let img = document.createElement("img");
+          img.src = photos[i % photos.length];
+          img.classList.add("photo-shower");
+          img.style.left = Math.random() * 100 + "vw";
+          img.style.animationDuration = (5 + Math.random() * 3) + "s";
+          document.body.appendChild(img);
+
+          setTimeout(() => {
+            img.remove();
+          }, 9000);
+        }
+      }, 2500);
+    }
+
+    function sparkleEffect() {
+      setInterval(() => {
+        for (let i = 0; i < 10; i++) {
+          const sparkle = document.createElement("div");
+          sparkle.classList.add("sparkle");
+          sparkle.style.left = Math.random() * 100 + "vw";
+          sparkle.style.top = Math.random() * 100 + "vh";
+          sparkle.style.animationDuration = (1 + Math.random() * 2) + "s";
+          document.body.appendChild(sparkle);
+
+          setTimeout(() => {
+            sparkle.remove();
+          }, 5000);
+        }
+      }, 1500);
+    }
+  </script>
+
+</body>
+</html>
